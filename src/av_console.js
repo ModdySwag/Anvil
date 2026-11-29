@@ -465,6 +465,28 @@ function avConsoleTitleDeck() {
       }
       if (fin.parentNode !== view) view.insertBefore(fin, view.firstChild);
     }
+    /* site links: a full-window instrument still needs a way back to moddys.net.
+       Built here (not in body.html) because the title bar owns its own children and
+       re-homes them every tick; the guard keeps a settled bar from re-shuffling. */
+    let site = document.getElementById("av-site-links");
+    if (!site) {
+      site = document.createElement("span");
+      site.id = "av-site-links";
+      site.className = "av-site-links";
+      site.setAttribute("role", "group");
+      site.setAttribute("aria-label", "Site links");
+      const mkSite = function (href, label, title) {
+        const a = document.createElement("a");
+        a.className = "av-btn mini";
+        a.href = href;
+        a.textContent = label;
+        a.title = title;
+        return a;
+      };
+      site.appendChild(mkSite("/", "MODDYS", "Back to moddys.net — the front door"));
+      site.appendChild(mkSite("/moddys-downloads.html", "DOWNLOADS", "Every build, installer and source on moddys.net"));
+    }
+    if (view && site.parentNode !== view) view.appendChild(site);
     return true;
   } catch (e) { return false; }
 }

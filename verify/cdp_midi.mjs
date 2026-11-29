@@ -33,7 +33,7 @@ const page = path.join(here, '..', 'index.html');
 if (!existsSync(page)) { console.error('page not found: ' + page); process.exit(2); }
 
 /* FREEZE LAW: the bytes under test are named before anything runs, and re-checked after. */
-const EXPECT_SHA = 'ccaff4586eddf1fe96f36034962e8063c576a30099dfdddb4c0897f6d772aee2';
+const EXPECT_SHA = 'b96babbb024f60889afda154e778962630b4923b5780a5d1b1accfb31ed66b5b';
 const shaOf = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
 const shaBefore = shaOf(page);
 console.log('index.html sha256 (before): ' + shaBefore);
