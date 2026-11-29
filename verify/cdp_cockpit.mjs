@@ -19,7 +19,7 @@ const page = argv.find(a => !a.startsWith('--') && (/\.html?$/i.test(a) || exist
 if (!existsSync(page)) { console.error('page not found: ' + page); process.exit(2); }
 
 /* freeze pin: set to the frozen sha after the R1 build; null = unpinned report */
-const EXPECT_SHA = 'b96babbb024f60889afda154e778962630b4923b5780a5d1b1accfb31ed66b5b';
+const EXPECT_SHA = 'd1a4d8432a69a118bffcef866e4d39474b7e46ad1b511fdce367e0c8046c5f0e';
 
 const candidates = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
