@@ -1,3 +1,25 @@
+# SHIPPED — Anvil 1.15.2 live, 2026-11-29
+
+## READ THIS FIRST
+
+**Repo** `C:\Users\Moddy\anvil` · **bundle** `index.html` sha
+`d1a4d8432a69a118bffcef866e4d39474b7e46ad1b511fdce367e0c8046c5f0e`, **6,153,338 B** · every rig pins it.
+
+**v1.15.2 is the current release.** GitHub release live (`Anvil-1.15.2-Setup.exe`
+100,937,784 B sha `7394b91f…`, marked Latest); moddys.net/anvil serves `d1a4d843`;
+downloads page carries v1.15.2 with its three real sha256 values.
+
+**What 1.15.2 is:** the title bar now carries site links — MODDYS (`/`) and DOWNLOADS
+(`/moddys-downloads.html`) as utility keys, built idempotently in `avConsoleTitleDeck`
+(`src/av_console.js`) with `#av-title .av-site-links` CSS — so the full-window instrument
+is no longer a dead end; the status bar reads v1.15.2. Rigs on these bytes: smoke 81/0,
+a11y 37/0, cockpit 21/0, fit 49/0. The rest of the 1.15.1 battery ran on ccaff458; the
+delta is additive markup/CSS plus the version string. Install journey: see log.
+
+**Site artefacts:** `Anvil-1.15.2-Setup.exe.zip` 100,458,879 B sha `242aadf7…`;
+`Anvil-1.15.2-source.zip` 45,710,027 B sha `350141be…`. The tour video stays the 1.15.1
+capture (links under its old name). The 1.15.1 block below is kept as history.
+
 # SHIPPED — Anvil 1.15.1 live, 2026-11-10
 
 ## READ THIS FIRST
