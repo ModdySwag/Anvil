@@ -3090,7 +3090,7 @@ body { --dock-h: 132px; }
 .av-pair-key:hover { filter: brightness(1.08); }
 .av-pair-key:focus-visible { outline: 1px solid var(--zone-accent); outline-offset: 1px; }
 .av-pair-key[aria-checked="true"] {
-  color: #fff;
+  color: #10201d;
   background: var(--zone-accent);
   box-shadow: 0 0 8px color-mix(in srgb, var(--zone-accent) 45%, transparent),
               inset 0 1px 0 rgba(255, 255, 255, .35);

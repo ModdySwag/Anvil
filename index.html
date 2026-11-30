@@ -3113,7 +3113,7 @@ body { --dock-h: 132px; }
 .av-pair-key:hover { filter: brightness(1.08); }
 .av-pair-key:focus-visible { outline: 1px solid var(--zone-accent); outline-offset: 1px; }
 .av-pair-key[aria-checked="true"] {
-  color: #fff;
+  color: #10201d;
   background: var(--zone-accent);
   box-shadow: 0 0 8px color-mix(in srgb, var(--zone-accent) 45%, transparent),
               inset 0 1px 0 rgba(255, 255, 255, .35);
@@ -5387,7 +5387,7 @@ body[data-finish="silver"] .av-lv-bar > i { background-image: linear-gradient(90
 body[data-finish="walnut"] .av-lv-bar > i { background-image: linear-gradient(90deg, #DCAF57 0%, #DCAF57 62%, #E08B3A 82%, #C94A32 100%); }
 .av-lv-clip {
   font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em; padding: 2px 6px;
-  border-radius: 2px; color: #5A6A6E; border: 1px solid #1B262A; background: #0A1113;
+  border-radius: 2px; color: #7F9498; border: 1px solid #1B262A; background: #0A1113;
   transition: color 90ms linear, border-color 90ms linear, background 90ms linear;
 }
 .av-lv-clip.on { color: #1A0A06; background: #FF6A48; border-color: #FF8E72; font-weight: 600; }
@@ -97032,6 +97032,8 @@ function avConsoleBpmSet(v) {
     if (typeof avApplyParam === "function") avApplyParam("bpm", n);
     else if (typeof avParams !== "undefined" && avParams) avParams.bpm = n;
     avConsoleRefresh();
+    const bpmNode = avConsoleEl("avc-bpm");
+    if (bpmNode) bpmNode.setAttribute("aria-valuenow", String(n));
     return n;
   } catch (e) { return null; }
 }
@@ -97697,6 +97699,9 @@ function avConsoleBuild(head) {
   bpm.innerHTML = '<span class="avc-bpm-lab">BPM</span><span id="avc-bpm-val" aria-label="Tempo">120</span>';
   bpm.tabIndex = 0;
   bpm.setAttribute("role", "slider");
+  bpm.setAttribute("aria-valuemin", "20");
+  bpm.setAttribute("aria-valuemax", "300");
+  bpm.setAttribute("aria-valuenow", "120");
   bpm.setAttribute("aria-label", "Tempo - click top or bottom half to step, wheel, or arrow keys");
   bpm.title = "Tempo - click top/bottom half to step, wheel, or arrow keys (Shift = 10)";
   bpm.addEventListener("wheel", function (e) {

@@ -257,6 +257,8 @@ function avConsoleBpmSet(v) {
     if (typeof avApplyParam === "function") avApplyParam("bpm", n);
     else if (typeof avParams !== "undefined" && avParams) avParams.bpm = n;
     avConsoleRefresh();
+    const bpmNode = avConsoleEl("avc-bpm");
+    if (bpmNode) bpmNode.setAttribute("aria-valuenow", String(n));
     return n;
   } catch (e) { return null; }
 }
@@ -922,6 +924,9 @@ function avConsoleBuild(head) {
   bpm.innerHTML = '<span class="avc-bpm-lab">BPM</span><span id="avc-bpm-val" aria-label="Tempo">120</span>';
   bpm.tabIndex = 0;
   bpm.setAttribute("role", "slider");
+  bpm.setAttribute("aria-valuemin", "20");
+  bpm.setAttribute("aria-valuemax", "300");
+  bpm.setAttribute("aria-valuenow", "120");
   bpm.setAttribute("aria-label", "Tempo - click top or bottom half to step, wheel, or arrow keys");
   bpm.title = "Tempo - click top/bottom half to step, wheel, or arrow keys (Shift = 10)";
   bpm.addEventListener("wheel", function (e) {
